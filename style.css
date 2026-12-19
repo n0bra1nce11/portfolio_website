@@ -163,19 +163,6 @@ body.no-scroll { overflow: hidden; }
 .panel::before, .panel::after { display: none; }
 .panel--neutral, .panel--lime, .panel--sky, .panel--yellow, .panel--orange, .panel--pink { background: transparent; }
 
-.panel--ink {
-  background: var(--panel-ink-bg);
-  color: var(--panel-ink-text);
-  border: var(--border-w) solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--shadow-color);
-  padding: 48px !important;
-}
-
-.panel--ink .section__title, .panel--ink .section__subheading { color: var(--panel-ink-text); border-color: var(--panel-ink-text); }
-.panel--ink .section__lede { color: var(--panel-ink-text); opacity: 0.75; }
-.panel--ink .eyebrow { background: var(--panel-ink-text); color: var(--panel-ink-bg); }
-
 .eyebrow {
   display: inline-block;
   background: var(--ink);
@@ -610,35 +597,6 @@ body.no-scroll { overflow: hidden; }
 .dossier__scan-num { font-family: var(--font-mono); font-size: 0.6rem; color: var(--d-muted); opacity: 0.8; }
 .dossier__scan-tag { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: var(--d-text); }
 
-.terminal__bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: var(--border-w) solid var(--ink);
-  background: var(--panel-ink-bg);
-}
-
-.terminal__dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid transparent; }
-.terminal__dot--red { background: #ff5f56; }
-.terminal__dot--yellow { background: #ffbd2e; }
-.terminal__dot--green { background: #27c93f; }
-.terminal__title { margin-left: 6px; font-size: 0.75rem; color: var(--panel-ink-text); opacity: 0.65; }
-
-.terminal__body { padding: 20px; min-height: 220px; font-size: 0.86rem; }
-.terminal__line { color: var(--panel-ink-text); word-break: break-word; margin-bottom: 12px; }
-.terminal__prompt { color: var(--panel-ink-text); opacity: 0.75; margin-right: 8px; }
-.terminal__output { opacity: 0.72; }
-.terminal__output.hl { opacity: 1; font-weight: 700; }
-
-.terminal__cursor {
-  display: inline-block;
-  color: var(--panel-ink-text);
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink { 50% { opacity: 0; } }
-
 /* =========================================================
    8. STATS
    ========================================================= */
@@ -727,50 +685,6 @@ body.no-scroll { overflow: hidden; }
   padding: 28px 32px;
   color: var(--ink);
   max-width: 800px;
-}
-
-/* =========================================================
-   12. OPS CONSOLE
-   ========================================================= */
-.ops-console {
-  background: var(--panel-ink-bg);
-  border: var(--border-w) solid var(--ink);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--shadow-color);
-}
-
-.ops-console__log {
-  padding: 18px 20px;
-  height: 260px;
-  overflow-y: auto;
-  font-size: 0.84rem;
-  color: var(--panel-ink-text);
-  background: var(--panel-ink-bg);
-}
-
-.ops-console__log .terminal__line { margin-bottom: 6px; color: var(--panel-ink-text); white-space: pre-wrap; }
-.ops-console__log .hl { color: var(--panel-ink-text); font-weight: 700; text-decoration: underline; }
-.ops-console__log .err { opacity: 0.6; font-style: italic; }
-.ops-console__log .ok { color: var(--panel-ink-text); }
-
-.ops-console__input-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 20px;
-  border-top: var(--border-w) solid var(--ink);
-  background: var(--panel-ink-bg);
-}
-
-.ops-console__input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  color: var(--panel-ink-text);
-  font-size: 0.86rem;
-  outline: none;
 }
 
 /* =========================================================
@@ -1305,7 +1219,6 @@ body.no-scroll { overflow: hidden; }
   .contact-links { grid-template-columns: 1fr; }
   .edu-entry { flex-direction: column; }
   .section { padding: 40px 0; }
-  .panel--ink { padding: 28px !important; }
   .writeups-stack { display: none; }
   .dossier__infobar { flex-direction: column; align-items: flex-start; }
   .dossier__record { flex-direction: column; gap: 2px; }

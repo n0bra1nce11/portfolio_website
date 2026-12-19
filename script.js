@@ -172,120 +172,6 @@ function initStatCounters() {
   }
 }
 
-/* ---------- Ops Console ---------- */
-function initOpsConsole() {
-  const log = document.getElementById('consoleLog');
-  const input = document.getElementById('consoleInput');
-  const consoleWrap = document.getElementById('opsConsole');
-  if (!log || !input) return;
-
-  const history = [];
-  let historyIndex = -1;
-
-  const commands = {
-    help() {
-      return [
-        'Available commands:',
-        '  help      show this list',
-        '  whoami    print operator identity',
-        '  skills    list core skill areas',
-        '  projects  list featured projects',
-        '  contact   show contact info',
-        '  theme     toggle light/dark theme',
-        '  clear     clear the console log',
-      ];
-    },
-    whoami() {
-      return [
-        'aayush shrestha',
-        'role: penetration tester / it auditor',
-        'org: himalayan integrated cloud technologies',
-        'based: kathmandu, nepal',
-      ];
-    },
-    skills() {
-      return [
-        'offensive  : VAPT, web exploitation, reverse engineering',
-        'defensive  : SIEM, ISO 27001 auditing, incident response',
-        'tooling    : nmap, burp suite, metasploit, wazuh, docker',
-        'languages  : python, bash, c/c++',
-      ];
-    },
-    projects() {
-      return [
-        '1. Command & Control Framework',
-        '2. Cryptography-Based E-Voting System',
-        '3. Intrusion Detection System',
-        '4. Web Enumeration Tool',
-        '5. Three-Tier Network Architecture',
-      ];
-    },
-    contact() {
-      return [
-        'email    : aayushng@gmail.com',
-        'phone    : +977-9848445119',
-        'linkedin : linkedin.com/in/aayush-shrestha-3379aa165',
-      ];
-    },
-    theme() {
-      document.getElementById('themeToggle').click();
-      return ['theme toggled.'];
-    },
-    clear() {
-      log.innerHTML = '';
-      return [];
-    },
-  };
-
-  function appendLine(text, cls) {
-    const p = document.createElement('p');
-    p.className = 'terminal__line' + (cls ? ' ' + cls : '');
-    p.textContent = text;
-    log.appendChild(p);
-    log.scrollTop = log.scrollHeight;
-  }
-
-  function runCommand(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
-
-    appendLine('guest@aayushng:~$ ' + trimmed);
-    history.push(trimmed);
-    historyIndex = history.length;
-
-    const cmd = trimmed.toLowerCase();
-    if (commands[cmd]) {
-      commands[cmd]().forEach((line) => appendLine(line, 'ok'));
-    } else {
-      appendLine('command not found: ' + trimmed, 'err');
-    }
-  }
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      runCommand(input.value);
-      input.value = '';
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (historyIndex > 0) {
-        historyIndex--;
-        input.value = history[historyIndex] || '';
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (historyIndex < history.length - 1) {
-        historyIndex++;
-        input.value = history[historyIndex] || '';
-      } else {
-        historyIndex = history.length;
-        input.value = '';
-      }
-    }
-  });
-
-  consoleWrap.addEventListener('click', () => input.focus());
-}
-
 /* ---------- Project filtering ---------- */
 function initProjectFilter() {
   const buttons = document.querySelectorAll('.filter-btn');
@@ -360,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealAnimations();
   initDossierClock();
   initStatCounters();
-  initOpsConsole();
   initProjectFilter();
   initToastClose();
   initBackToTop();
