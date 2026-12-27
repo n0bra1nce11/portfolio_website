@@ -1,5 +1,5 @@
 /* =========================================================
-   0. ROOT / THEME VARIABLES — MONOCHROME RETRO-MOCKUP SYSTEM
+   0. ROOT / THEME VARIABLES - MONOCHROME RETRO-MOCKUP SYSTEM
    ========================================================= */
 :root {
   --ink: #111111;
@@ -158,7 +158,7 @@ body.no-scroll { overflow: hidden; }
   padding: 0 24px;
 }
 
-/* Legacy panel hooks neutralized — sections are full-bleed bands now */
+/* Legacy panel hooks neutralized - sections are full-bleed bands now */
 .panel { padding: 0 !important; background: transparent; border: none; box-shadow: none; }
 .panel::before, .panel::after { display: none; }
 .panel--neutral, .panel--lime, .panel--sky, .panel--yellow, .panel--orange, .panel--pink { background: transparent; }
@@ -787,7 +787,7 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* =========================================================
-   15. PROJECTS — scan-output terminal cards
+   15. PROJECTS - scan-output terminal cards
    ========================================================= */
 .filter-row { display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
 
@@ -899,7 +899,7 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* =========================================================
-   16. WRITEUPS — stacked-card teaser
+   16. WRITEUPS - stacked-card teaser
    ========================================================= */
 #writeups .btn { margin-top: 4px; }
 
