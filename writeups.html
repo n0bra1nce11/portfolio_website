@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Writeups - Aayush Shrestha</title>
-<meta name="description" content="CTF writeups and security research notes by Aayush Shrestha.">
-<link rel="canonical" href="https://aayushng.dev/writeups.html">
-<meta name="theme-color" content="#1f6feb">
+<title>Writeups — Aayush Shrestha</title>
+<meta name="description" content="CTF writeups, SIEM triage notes, and security research by Aayush Shrestha.">
+<link rel="canonical" href="https://aayushshrestha8.com.np/writeups.html">
+<meta name="theme-color" content="#0b0b0c">
 <meta name="color-scheme" content="light dark">
 
 <!-- Favicon -->
@@ -14,6 +14,26 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Writeups — Aayush Shrestha">
+<meta property="og:description" content="CTF walkthroughs, SIEM triage notes, and binary reversing research.">
+<meta property="og:url" content="https://aayushshrestha8.com.np/writeups.html">
+<meta property="og:image" content="https://aayushshrestha8.com.np/assets/og-image.png">
+
+<!-- Apply saved theme before first paint -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('portfolio-theme');
+    if (!t) {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,23 +47,29 @@
   <div class="navbar__inner">
     <a href="index.html#top" class="navbar__brand">
       <span class="navbar__brand-dot" aria-hidden="true"></span>
-      aayush<span class="navbar__brand-accent">.sec</span>
+      <span>aayush<span class="navbar__brand-accent">.sec</span></span>
     </a>
 
     <nav class="navbar__nav" id="navMenu" aria-label="Primary">
       <ul class="navbar__list">
         <li><a href="index.html#about" class="navbar__link">About</a></li>
+        <li><a href="index.html#domains" class="navbar__link">Domains</a></li>
         <li><a href="index.html#projects" class="navbar__link">Projects</a></li>
         <li><a href="writeups.html" class="navbar__link is-active">Writeups</a></li>
-        <li><a href="index.html#achievements" class="navbar__link">Achievements</a></li>
         <li><a href="index.html#contact" class="navbar__link">Contact</a></li>
       </ul>
     </nav>
 
     <div class="navbar__actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light theme" aria-pressed="false">
-        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="Open command palette (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <span class="cmd-trigger__label">Commands</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light theme" aria-pressed="false" title="Toggle light/dark mode">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </button>
 
       <button class="navbar__burger" id="navBurger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
@@ -54,106 +80,120 @@
 </header>
 
 <main id="top">
-  <section class="section dotted" id="writeups-hero">
-    <div class="section__inner panel panel--sky">
+  <section class="section dotted" id="writeups-hero" style="border-top:none;">
+    <div class="section__inner">
       <p class="eyebrow mono reveal">Research Notes</p>
-      <h2 class="section__title reveal">Writeups</h2>
+      <h1 class="section__title reveal">Writeups</h1>
       <p class="section__lede reveal">
-        Box walkthroughs, CTF solves and lab research - documented as I go, mostly for my own reference and
-        occasionally useful to whoever stumbles onto them.
+        CTF solves, SIEM triage walkthroughs, and reversing notes. Full articles are being cleaned up and formatted—click any note below to inspect its summary and planned breakdown.
       </p>
 
-      <div class="project-grid">
+      <div class="filter-row reveal" role="group" aria-label="Filter writeups by category">
+        <button class="filter-btn is-active" data-filter="all" type="button">All (4)</button>
+        <button class="filter-btn" data-filter="web" type="button">Web &amp; Crypto</button>
+        <button class="filter-btn" data-filter="blue" type="button">SIEM / Blue Team</button>
+        <button class="filter-btn" data-filter="reversing" type="button">Reversing</button>
+      </div>
+
+      <div class="project-grid project-grid--2col" id="projectGrid">
         <article class="project-card reveal" data-category="web">
           <div class="card-scan">
-            <span class="card-scan__dot" aria-hidden="true"></span><span class="card-scan__dot" aria-hidden="true"></span>
+            <span class="card-scan__dot card-scan__dot--accent" aria-hidden="true"></span>
+            <span class="card-scan__dot" aria-hidden="true"></span>
             <span class="card-scan__tag mono">[+] hackastra.md</span>
-            <span class="card-scan__status mono">SOLVED</span>
+            <span class="card-scan__status mono">DRAFT</span>
           </div>
           <div class="project-card__log mono" aria-hidden="true">
-            <span>[*] chaining idor...</span>
-            <span class="accent">[+] admin access reached</span>
+            <span>[*] event: HackAstra CTF 2026</span>
+            <span class="accent">[+] auth bypass + IDOR chain</span>
+            <span>[i] status: formatting draft</span>
           </div>
           <div class="project-card__body">
-            <h3 class="project-card__title">HackAstra 2026 - Web Exploitation Chain</h3>
-            <p class="project-card__desc">Walkthrough of an authentication bypass chained with an IDOR to reach admin-level access during HackAstra CTF at Herald College.</p>
+            <h2 class="project-card__title">HackAstra 2026 — Web Exploitation Chain</h2>
+            <p class="project-card__desc">Walkthrough notes on chaining an authentication bypass with an IDOR to reach admin-level access at HackAstra CTF (Herald College).</p>
             <div class="tag-row">
               <span class="tag mono">Web</span>
               <span class="tag mono">IDOR</span>
               <span class="tag mono">Auth Bypass</span>
             </div>
             <div class="project-card__links">
-              <a href="#" class="project-card__link">Read</a>
+              <button class="card-action card-action--accent" type="button" data-case="w-hackastra">Preview Outline &rarr;</button>
             </div>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="forensics">
+        <article class="project-card reveal" data-category="blue">
           <div class="card-scan">
-            <span class="card-scan__dot" aria-hidden="true"></span><span class="card-scan__dot" aria-hidden="true"></span>
+            <span class="card-scan__dot card-scan__dot--accent" aria-hidden="true"></span>
+            <span class="card-scan__dot" aria-hidden="true"></span>
             <span class="card-scan__tag mono">[+] logpoint.md</span>
-            <span class="card-scan__status mono">SOLVED</span>
+            <span class="card-scan__status mono">DRAFT</span>
           </div>
           <div class="project-card__log mono" aria-hidden="true">
-            <span>[*] parsing alert queue...</span>
-            <span class="accent">[+] ioc isolated</span>
+            <span>[*] event: IEEE LogPoint CTF</span>
+            <span class="accent">[+] noisy alert queue triage</span>
+            <span>[i] status: formatting draft</span>
           </div>
           <div class="project-card__body">
-            <h3 class="project-card__title">IEEE LogPoint CTF - SIEM Log Triage</h3>
-            <p class="project-card__desc">Notes on parsing noisy Wazuh alert logs under time pressure to isolate the real indicators of compromise.</p>
+            <h2 class="project-card__title">IEEE LogPoint CTF — SIEM Log Triage</h2>
+            <p class="project-card__desc">Notes on filtering noisy Wazuh alert logs under time pressure to isolate the real indicators of compromise.</p>
             <div class="tag-row">
               <span class="tag mono">SIEM</span>
               <span class="tag mono">Wazuh</span>
-              <span class="tag mono">Forensics</span>
+              <span class="tag mono">Triage</span>
             </div>
             <div class="project-card__links">
-              <a href="#" class="project-card__link">Read</a>
+              <button class="card-action card-action--accent" type="button" data-case="w-logpoint">Preview Outline &rarr;</button>
             </div>
           </div>
         </article>
 
         <article class="project-card reveal" data-category="web">
           <div class="card-scan">
-            <span class="card-scan__dot" aria-hidden="true"></span><span class="card-scan__dot" aria-hidden="true"></span>
+            <span class="card-scan__dot card-scan__dot--accent" aria-hidden="true"></span>
+            <span class="card-scan__dot" aria-hidden="true"></span>
             <span class="card-scan__tag mono">[+] owasp-np.md</span>
-            <span class="card-scan__status mono">SOLVED</span>
+            <span class="card-scan__status mono">DRAFT</span>
           </div>
           <div class="project-card__log mono" aria-hidden="true">
-            <span>[*] cracking key derivation...</span>
-            <span class="accent">[+] flag decrypted</span>
+            <span>[*] event: OWASP Nepal 2025</span>
+            <span class="accent">[+] weak KDF recovery</span>
+            <span>[i] status: formatting draft</span>
           </div>
           <div class="project-card__body">
-            <h3 class="project-card__title">OWASP Nepal Challenge - Crypto Puzzle Breakdown</h3>
-            <p class="project-card__desc">How a weak key-derivation step in a custom cipher was recovered and exploited to decrypt the flag.</p>
+            <h2 class="project-card__title">OWASP Nepal Challenge — Crypto Puzzle</h2>
+            <p class="project-card__desc">How a weak key-derivation step in a custom cipher was analyzed and recovered to decrypt the challenge flag.</p>
             <div class="tag-row">
               <span class="tag mono">Cryptography</span>
               <span class="tag mono">CTF</span>
             </div>
             <div class="project-card__links">
-              <a href="#" class="project-card__link">Read</a>
+              <button class="card-action card-action--accent" type="button" data-case="w-owasp">Preview Outline &rarr;</button>
             </div>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="forensics">
+        <article class="project-card reveal" data-category="reversing">
           <div class="card-scan">
-            <span class="card-scan__dot" aria-hidden="true"></span><span class="card-scan__dot" aria-hidden="true"></span>
+            <span class="card-scan__dot card-scan__dot--accent" aria-hidden="true"></span>
+            <span class="card-scan__dot" aria-hidden="true"></span>
             <span class="card-scan__tag mono">[+] softwarica24.md</span>
-            <span class="card-scan__status mono">SOLVED</span>
+            <span class="card-scan__status mono">DRAFT</span>
           </div>
           <div class="project-card__log mono" aria-hidden="true">
-            <span>[*] unpacking binary...</span>
-            <span class="accent">[+] win condition found</span>
+            <span>[*] event: Softwarica CTF 2024</span>
+            <span class="accent">[+] stripped ELF reversing</span>
+            <span>[i] status: formatting draft</span>
           </div>
           <div class="project-card__body">
-            <h3 class="project-card__title">Softwarica CTF 2024 - Reversing a Packed Binary</h3>
+            <h2 class="project-card__title">Softwarica CTF 2024 — Packed Binary</h2>
             <p class="project-card__desc">Unpacking and reverse engineering a stripped ELF binary to recover the win-condition logic.</p>
             <div class="tag-row">
               <span class="tag mono">Reverse Engineering</span>
               <span class="tag mono">ELF</span>
             </div>
             <div class="project-card__links">
-              <a href="#" class="project-card__link">Read</a>
+              <button class="card-action card-action--accent" type="button" data-case="w-softwarica">Preview Outline &rarr;</button>
             </div>
           </div>
         </article>
@@ -167,11 +207,53 @@
 <footer class="footer">
   <div class="footer__inner">
     <p class="footer__tagline mono">Break it to understand it. Fix it to trust it.</p>
-    <p class="footer__copy">&copy; <span id="footerYear"></span> Aayush Shrestha. All rights reserved.</p>
+    <div class="footer__meta">
+      <a href=".well-known/security.txt">security.txt</a>
+      <a href="robots.txt">robots.txt</a>
+      <button type="button" data-open-cmd>Ctrl+K</button>
+      <span>&copy; <span id="footerYear"></span> Aayush Shrestha</span>
+    </div>
   </div>
 </footer>
 
+<!-- ============ COMMAND PALETTE ============ -->
+<div class="modal-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-labelledby="cmdInput" aria-hidden="true">
+  <div class="palette">
+    <div class="palette__search">
+      <span class="palette__prompt">&gt;_</span>
+      <input type="text" class="palette__input" id="cmdInput" placeholder="Jump or try a command (help, cat /secret/flag)..." autocomplete="off" spellcheck="false">
+      <span class="palette__esc">ESC</span>
+    </div>
+    <div class="palette__output" id="cmdOutput"></div>
+    <div class="palette__list" id="cmdList" role="listbox"></div>
+    <div class="palette__foot">
+      <span>↑↓ navigate · ↵ run</span>
+      <span>type "help" for recon commands</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTE PREVIEW MODAL ============ -->
+<div class="modal-backdrop" id="caseBackdrop" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true">
+  <div class="case-modal">
+    <div class="case-modal__head">
+      <span class="case-modal__meta" id="caseMeta">Note Outline</span>
+      <button type="button" class="case-modal__close" id="caseClose" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="case-modal__body" id="caseBody"></div>
+    <div class="case-modal__foot">
+      <button type="button" class="btn btn--ghost btn--sm" id="caseDoneBtn">Close</button>
+      <a href="https://github.com/n0bra1nce11" class="btn btn--primary btn--sm" id="caseRepoLink" target="_blank" rel="noopener noreferrer">GitHub Profile &#8599;</a>
+    </div>
+  </div>
+</div>
+
 <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">^</button>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span id="toastMessage"></span>
+  <button type="button" class="toast__close" id="toastClose" aria-label="Dismiss notification">&times;</button>
+</div>
 
 <script src="script.js"></script>
 </body>

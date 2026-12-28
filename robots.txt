@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /secret/
+
+# Curious minds check /secret/flag.txt — ignore any typos you find along the way.
+Sitemap: https://aayushshrestha8.com.np/sitemap.xml
