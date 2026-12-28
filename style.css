@@ -1956,7 +1956,27 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* =========================================================
-   21. REVEAL ANIMATIONS
+   21b. JUSTIFIED CONTENT CHUNKS
+   ========================================================= */
+.hero__sub,
+.section__lede,
+.about__copy p,
+.triad__desc,
+.domain-card__desc,
+.callout p,
+.timeline__list li,
+.speaking-card__desc,
+.project-card__desc,
+.resume-box__copy p,
+.case-modal__section p,
+.case-modal__section li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* =========================================================
+   22. REVEAL ANIMATIONS
    ========================================================= */
 .reveal {
   opacity: 0;

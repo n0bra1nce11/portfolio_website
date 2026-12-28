@@ -77,7 +77,7 @@ const CASE_STUDIES = {
   },
   'w-hackastra': {
     meta: 'Research Note Outline · Web · Draft',
-    title: 'HackAstra 2026 — Web Exploitation Chain',
+    title: 'HackAstra 2026 - Web Exploitation Chain',
     repo: 'https://github.com/n0bra1nce11',
     repoLabel: 'GitHub Profile',
     sections: [
@@ -97,7 +97,7 @@ const CASE_STUDIES = {
   },
   'w-logpoint': {
     meta: 'Research Note Outline · SIEM · Draft',
-    title: 'IEEE LogPoint CTF — SIEM Log Triage',
+    title: 'IEEE LogPoint CTF - SIEM Log Triage',
     repo: 'https://github.com/n0bra1nce11',
     repoLabel: 'GitHub Profile',
     sections: [
@@ -117,7 +117,7 @@ const CASE_STUDIES = {
   },
   'w-owasp': {
     meta: 'Research Note Outline · Crypto · Draft',
-    title: 'OWASP Nepal Challenge — Crypto Puzzle',
+    title: 'OWASP Nepal Challenge - Crypto Puzzle',
     repo: 'https://github.com/n0bra1nce11',
     repoLabel: 'GitHub Profile',
     sections: [
@@ -137,7 +137,7 @@ const CASE_STUDIES = {
   },
   'w-softwarica': {
     meta: 'Research Note Outline · Reversing · Draft',
-    title: 'Softwarica CTF 2024 — Packed Binary',
+    title: 'Softwarica CTF 2024 - Packed Binary',
     repo: 'https://github.com/n0bra1nce11',
     repoLabel: 'GitHub Profile',
     sections: [
@@ -510,10 +510,10 @@ function initCommandPalette() {
 
   const shellOutputs = {
     help: 'Available commands:\n  <strong>whoami</strong>            print operator profile\n  <strong>ls</strong>                list interesting paths\n  <strong>cat /secret/falg</strong>  check the decoy\n  <strong>cat /secret/flag</strong>  if you know, you know\n  <strong>clear</strong>             clear output',
-    whoami: 'potat0 — Aayush Shrestha\nSecurity Analyst | VAPT · Wazuh SIEM · ISO/IEC 27001:2022\nKathmandu, Nepal',
+    whoami: 'potat0 - Aayush Shrestha\nSecurity Analyst | VAPT · Wazuh SIEM · ISO/IEC 27001:2022\nKathmandu, Nepal',
     ls: 'index.html   writeups.html   robots.txt\n.well-known/security.txt     secret/falg.txt   secret/???',
-    'cat /secret/falg': 'no falg here  (nice try — check the spelling)',
-    'cat /secret/falg.txt': 'no falg here  (nice try — check the spelling)',
+    'cat /secret/falg': 'no falg here  (nice try - check the spelling)',
+    'cat /secret/falg.txt': 'no falg here  (nice try - check the spelling)',
     'cat /secret/flag': '<strong>aayush{r3c0n_b34ts_gu3ss1ng}</strong>\nWell played. Reach out: www.aayushng@gmail.com',
     'cat /secret/flag.txt': '<strong>aayush{r3c0n_b34ts_gu3ss1ng}</strong>\nWell played. Reach out: www.aayushng@gmail.com',
   };
@@ -652,7 +652,7 @@ function initCommandPalette() {
       if (filtered[activeIndex]) {
         filtered[activeIndex].run();
       } else {
-        showOutput(`command not found: ${escapeHtml(raw) || '(empty)'} — try <strong>help</strong>`);
+        showOutput(`command not found: ${escapeHtml(raw) || '(empty)'} - try <strong>help</strong>`);
       }
     }
   });
