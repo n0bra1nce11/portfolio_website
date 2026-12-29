@@ -5,6 +5,34 @@
    ========================================================= */
 
 const CASE_STUDIES = {
+  localops: {
+    meta: 'Case Study · v1.0.0 Release · Linux Tool',
+    title: 'LocalOps - Local-First Linux Operations Dashboard',
+    repo: 'https://github.com/n0bra1nce11/LocalOps',
+    sections: [
+      {
+        heading: 'Overview',
+        body: 'Monitors ports, processes, systemd services, Docker containers, storage, and network activity for Kali and Debian-based machines from one browser tab on 127.0.0.1:9876 - with local history, change tracking, and zero cloud account or external telemetry.',
+      },
+      {
+        heading: 'Observability & Security Design',
+        bullets: [
+          'Port baselines and new TCP/UDP binding detection (confirmed after two 15s observations).',
+          'Opt-in disk (90%/85% hysteresis), failed-service, and unhealthy-container alerts plus a "What changed?" timeline.',
+          'Runs unprivileged, refuses non-loopback bindings, and stores credentials in mode-protected local state.',
+          'Management actions (SIGTERM via pidfd, Docker/systemd start/stop/restart) are off by default behind mode-0600 TOML allowlists and typed confirmation.',
+        ],
+      },
+      {
+        heading: 'Verification (v1.0.0)',
+        bullets: [
+          'Passed Go tests, Vitest (90/90), Playwright E2E (7/7), disposable install smoke tests, and hosted CI verify job.',
+          'Recorded 0.300% of one core and 21.16 MiB sampled peak backend RSS in a 60s idle check (122 ms cold authenticated render).',
+          'Published source-paired Linux amd64 release with SHA256 checksums, threat model, and GPL-3.0-only license.',
+        ],
+      },
+    ],
+  },
   wazuh: {
     meta: 'Featured Case Study · Blue Team / SIEM',
     title: 'Wazuh SIEM Deployment',
@@ -502,6 +530,7 @@ function initCommandPalette() {
 
     { group: 'Actions', label: 'Download CV (PDF)', hint: 'assets/', run: () => { go('assets/Aayush_Shrestha_CV.pdf'); close(); } },
     { group: 'Actions', label: 'Copy Email Address', hint: 'clipboard', run: () => { copyText('www.aayushng@gmail.com', 'Email copied: www.aayushng@gmail.com'); close(); } },
+    { group: 'Actions', label: 'Open LocalOps v1.0.0 Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && openCaseStudyFn) openCaseStudyFn('localops'); else go('index.html#projects'); } },
     { group: 'Actions', label: 'Open Wazuh SIEM Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && openCaseStudyFn) openCaseStudyFn('wazuh'); else go('index.html#projects'); } },
     { group: 'Actions', label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => { const cur = document.documentElement.getAttribute('data-theme') || 'light'; setTheme(cur === 'dark' ? 'light' : 'dark'); showToast(`Switched to ${cur === 'dark' ? 'light' : 'dark'} mode`); close(); } },
     { group: 'Actions', label: 'Open GitHub Profile', hint: 'external', run: () => { window.open('https://github.com/n0bra1nce11', '_blank', 'noopener,noreferrer'); close(); } },
