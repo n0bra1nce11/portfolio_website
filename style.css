@@ -2,6 +2,14 @@
    0. ROOT / THEME TOKENS (Signal Crimson accent)
    Light & dark themes, persisted in localStorage.
    ========================================================= */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
 :root {
   /* Monochrome base (Light) */
   --ink: #111111;
@@ -1962,6 +1970,210 @@ body.no-scroll { overflow: hidden; }
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
+}
+
+/* =========================================================
+   21c. SCROLL PROGRESS BAR, 404, GALLERY, FILTER COUNTS
+        & PRINT STYLESHEET
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  z-index: 510;
+  pointer-events: none;
+  transition: width 0.06s linear;
+}
+
+.filter-count {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+.filter-btn.is-active .filter-count { opacity: 0.9; }
+
+/* Custom 404 error page */
+.error-page {
+  min-height: calc(100vh - var(--navbar-height) - 108px);
+  display: flex;
+  align-items: center;
+}
+.error-dossier__body {
+  padding: 40px 34px 36px;
+  position: relative;
+  z-index: 2;
+}
+.error-dossier__code {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+}
+.error-dossier__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  color: var(--d-text);
+  margin-bottom: 20px;
+}
+.error-dossier__log {
+  background: #000000;
+  border: 1.5px solid var(--d-line-bright);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 26px;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.error-dossier__log span { display: block; color: rgba(243, 243, 240, 0.75); }
+.error-dossier__log strong { color: var(--d-text); }
+.error-dossier__log .accent { color: var(--accent); font-weight: 700; }
+
+/* Case Study Screenshot Gallery */
+.case-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.case-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.case-gallery__item {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--panel-ink-bg);
+  display: flex;
+  flex-direction: column;
+}
+.case-gallery__item a { display: block; overflow: hidden; }
+.case-gallery__item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.2s ease;
+}
+.case-gallery__item a:hover img { transform: scale(1.03); }
+.case-gallery__caption {
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(243, 243, 240, 0.82);
+  border-top: 1px solid rgba(243, 243, 240, 0.16);
+}
+
+@media (max-width: 768px) {
+  .error-dossier__body { padding: 28px 20px; }
+}
+
+/* =========================================================
+   21d. PRINT STYLESHEET (Ctrl+P -> Clean One-Page Dossier)
+   ========================================================= */
+@media print {
+  :root, [data-theme="dark"] {
+    --ink: #111111;
+    --paper: #ffffff;
+    --paper-elev: #ffffff;
+    --paper-alt: #ffffff;
+    --gray-100: #f3f3f3;
+    --gray-300: #cccccc;
+    --gray-500: #555555;
+    --gray-700: #222222;
+    --shadow-color: transparent;
+    --accent-text: #a51624;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .navbar,
+  .scroll-progress,
+  .back-to-top,
+  .toast,
+  .modal-backdrop,
+  .filter-row,
+  .dossier__footer,
+  .dossier__photo-toggle,
+  .writeups-stack,
+  .copy-btn,
+  .triad__tabs,
+  .btn,
+  .card-action {
+    display: none !important;
+  }
+
+  .section, .hero {
+    padding: 16pt 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #cccccc !important;
+    background-image: none !important;
+  }
+  .hero { border-top: none !important; }
+
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  .dossier, .stat-card, .domain-card, .skill-group, .project-card,
+  .achievement-card, .cert-card, .edu-entry, .speaking-card,
+  .callout, .resume-box, .contact-card, .triad {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dossier {
+    --d-bg: #ffffff;
+    --d-panel: #f5f5f5;
+    --d-line: #cccccc;
+    --d-line-bright: #999999;
+    --d-muted: #555555;
+    --d-text: #111111;
+    border: 1.5px solid #111111 !important;
+  }
+  .dossier::after, .dossier__photo::before { display: none !important; }
+
+  .project-card__log,
+  .triad__flow,
+  .card-scan,
+  .footer {
+    background: #f5f5f5 !important;
+    color: #111111 !important;
+    border-color: #999999 !important;
+  }
+  .project-card__log span,
+  .card-scan__tag,
+  .card-scan__status,
+  .footer__meta {
+    color: #222222 !important;
+  }
+
+  .triad__panel { display: grid !important; padding: 12pt !important; border-bottom: 1px solid #ddd; }
+  .project-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10pt !important; }
+  .domain-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10pt !important; }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7pt;
+    color: #555555;
+    word-break: break-all;
+  }
 }
 
 /* =========================================================

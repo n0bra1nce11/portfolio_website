@@ -9,6 +9,23 @@ const CASE_STUDIES = {
     meta: 'Case Study · v1.0.0 Release · Linux Tool',
     title: 'LocalOps - Local-First Linux Operations Dashboard',
     repo: 'https://github.com/n0bra1nce11/LocalOps',
+    images: [
+      {
+        src: 'assets/projects/localops-overview.png',
+        alt: 'LocalOps Overview dashboard showing CPU cores, memory, disk, and service status',
+        caption: 'Overview - live CPU, memory, disk, alerts & status (sanitized lab capture)',
+      },
+      {
+        src: 'assets/projects/localops-ports.png',
+        alt: 'LocalOps Ports page showing listening port baseline and local socket inventory',
+        caption: 'Ports - baseline change detection & loopback vs non-loopback sockets',
+      },
+      {
+        src: 'assets/projects/localops-system.png',
+        alt: 'LocalOps System page showing per-core CPU, memory, host metadata, and sensors',
+        caption: 'System - per-core CPU, host metadata & hardware sensors',
+      },
+    ],
     sections: [
       {
         heading: 'Overview',
@@ -406,27 +423,57 @@ function initTriadTabs() {
   });
 }
 
-/* ---------- Project / Writeup filtering ---------- */
+/* ---------- Project / Writeup filtering (counts + URL sync) ---------- */
 function initProjectFilter() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.project-card');
+  const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll('.project-card'));
   if (!buttons.length || !cards.length) return;
+
+  // Add live count badges to every filter button
+  buttons.forEach((btn) => {
+    const filter = btn.getAttribute('data-filter');
+    const count = filter === 'all'
+      ? cards.length
+      : cards.filter((c) => c.getAttribute('data-category') === filter).length;
+    if (!btn.querySelector('.filter-count')) {
+      const span = document.createElement('span');
+      span.className = 'filter-count';
+      span.textContent = `(${count})`;
+      btn.appendChild(span);
+    }
+  });
+
+  function applyFilter(filter, syncUrl) {
+    const valid = buttons.some((b) => b.getAttribute('data-filter') === filter) ? filter : 'all';
+    buttons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === valid));
+    cards.forEach((card) => {
+      const matches = valid === 'all' || card.getAttribute('data-category') === valid;
+      card.classList.toggle('is-hidden', !matches);
+      if (card.classList.contains('project-card--featured')) {
+        card.classList.toggle('is-filtered', valid !== 'all');
+      }
+    });
+
+    if (syncUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      if (valid === 'all') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', valid);
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  }
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      buttons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const filter = btn.getAttribute('data-filter');
-
-      cards.forEach((card) => {
-        const matches = filter === 'all' || card.getAttribute('data-category') === filter;
-        card.classList.toggle('is-hidden', !matches);
-        if (card.classList.contains('project-card--featured')) {
-          card.classList.toggle('is-filtered', filter !== 'all');
-        }
-      });
+      applyFilter(btn.getAttribute('data-filter'), true);
     });
   });
+
+  // Restore initial filter from ?filter=... (if present)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('filter');
+    if (initial) applyFilter(initial, false);
+  } catch (e) {}
 }
 
 /* ---------- Case study / outline modal ---------- */
@@ -454,8 +501,15 @@ function initCaseModal() {
     repoEl.href = data.repo;
     repoEl.innerHTML = (data.repoLabel || 'View on GitHub') + ' &#8599;';
 
+    const galleryHtml = Array.isArray(data.images) && data.images.length
+      ? `<div class="case-gallery"><h4 style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:var(--accent-text);margin:0;">Screenshots (click to enlarge)</h4><div class="case-gallery__grid">${data.images.map((img) =>
+          `<figure class="case-gallery__item"><a href="${img.src}" target="_blank" rel="noopener noreferrer"><img src="${img.src}" alt="${img.alt}" loading="lazy"></a><figcaption class="case-gallery__caption">${img.caption}</figcaption></figure>`
+        ).join('')}</div></div>`
+      : '';
+
     const html = [
       `<h3 class="case-modal__title" id="caseTitle">${data.title}</h3>`,
+      galleryHtml,
       ...data.sections.map((s) => {
         if (s.bullets) {
           const li = s.bullets.map((b) => `<li>${b}</li>`).join('');
@@ -516,7 +570,8 @@ function initCommandPalette() {
   if (!backdrop || !input || !list) return;
 
   const isWriteups = window.location.pathname.endsWith('writeups.html');
-  const navPrefix = isWriteups ? 'index.html' : '';
+  const isErrorPage = Boolean(document.getElementById('missingPath'));
+  const navPrefix = (isWriteups || isErrorPage) ? '/index.html' : '';
 
   const commands = [
     { group: 'Navigate', label: 'About', hint: '#about', run: () => go(`${navPrefix}#about`) },
@@ -525,16 +580,16 @@ function initCommandPalette() {
     { group: 'Navigate', label: 'Projects & Case Studies', hint: '#projects', run: () => go(`${navPrefix}#projects`) },
     { group: 'Navigate', label: 'Achievements', hint: '#achievements', run: () => go(`${navPrefix}#achievements`) },
     { group: 'Navigate', label: 'Certifications & Labs', hint: '#certifications', run: () => go(`${navPrefix}#certifications`) },
-    { group: 'Navigate', label: 'Writeups Page', hint: 'writeups.html', run: () => go('writeups.html') },
+    { group: 'Navigate', label: 'Writeups Page', hint: 'writeups.html', run: () => go('/writeups.html') },
     { group: 'Navigate', label: 'Contact', hint: '#contact', run: () => go(`${navPrefix}#contact`) },
 
-    { group: 'Actions', label: 'Download CV (PDF)', hint: 'assets/', run: () => { go('assets/Aayush_Shrestha_CV.pdf'); close(); } },
+    { group: 'Actions', label: 'Download CV (PDF)', hint: 'assets/', run: () => { go('/assets/Aayush_Shrestha_CV.pdf'); close(); } },
     { group: 'Actions', label: 'Copy Email Address', hint: 'clipboard', run: () => { copyText('www.aayushng@gmail.com', 'Email copied: www.aayushng@gmail.com'); close(); } },
-    { group: 'Actions', label: 'Open LocalOps v1.0.0 Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && openCaseStudyFn) openCaseStudyFn('localops'); else go('index.html#projects'); } },
-    { group: 'Actions', label: 'Open Wazuh SIEM Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && openCaseStudyFn) openCaseStudyFn('wazuh'); else go('index.html#projects'); } },
+    { group: 'Actions', label: 'Open LocalOps v1.0.0 Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && !isErrorPage && openCaseStudyFn) openCaseStudyFn('localops'); else go('/index.html#projects'); } },
+    { group: 'Actions', label: 'Open Wazuh SIEM Case Study', hint: 'modal', run: () => { close(); if (!isWriteups && !isErrorPage && openCaseStudyFn) openCaseStudyFn('wazuh'); else go('/index.html#projects'); } },
     { group: 'Actions', label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => { const cur = document.documentElement.getAttribute('data-theme') || 'light'; setTheme(cur === 'dark' ? 'light' : 'dark'); showToast(`Switched to ${cur === 'dark' ? 'light' : 'dark'} mode`); close(); } },
     { group: 'Actions', label: 'Open GitHub Profile', hint: 'external', run: () => { window.open('https://github.com/n0bra1nce11', '_blank', 'noopener,noreferrer'); close(); } },
-    { group: 'Actions', label: 'View security.txt', hint: '.well-known', run: () => { go('.well-known/security.txt'); close(); } },
+    { group: 'Actions', label: 'View security.txt', hint: '.well-known', run: () => { go('/.well-known/security.txt'); close(); } },
   ];
 
   const shellOutputs = {
@@ -736,11 +791,27 @@ function initFooterYear() {
   if (el) el.textContent = new Date().getFullYear();
 }
 
+/* ---------- Scroll progress bar (2px Signal Crimson) ---------- */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct.toFixed(2) + '%';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
 /* ---------- Entry point ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initMobileNav();
   initNavbarScrollState();
+  initScrollProgress();
   initScrollSpy();
   initSmoothScroll();
   initRevealAnimations();

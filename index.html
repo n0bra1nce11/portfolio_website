@@ -45,6 +45,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- Structured Data (JSON-LD Person Schema) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aayush Shrestha",
+  "alternateName": "potat0",
+  "jobTitle": "Security Analyst",
+  "url": "https://aayushshrestha8.com.np/",
+  "image": "https://aayushshrestha8.com.np/assets/og-image.png",
+  "email": "mailto:www.aayushng@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kathmandu",
+    "addressCountry": "NP"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Softwarica College of IT and E-Commerce"
+  },
+  "knowsAbout": [
+    "Vulnerability Assessment and Penetration Testing",
+    "Web and API Security",
+    "Wazuh SIEM",
+    "Detection Engineering",
+    "ISO/IEC 27001:2022 Auditing",
+    "MITRE ATT&CK",
+    "Reverse Engineering"
+  ],
+  "sameAs": [
+    "https://github.com/n0bra1nce11",
+    "https://www.linkedin.com/in/aayush-shrestha-3379aa165/"
+  ]
+}
+</script>
+
 <link rel="stylesheet" href="style.css">
 <!-- recon note: press Ctrl+K and try "cat /secret/flag" - or check /robots.txt -->
 </head>
@@ -87,6 +123,7 @@
     </div>
   </div>
 </header>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <main id="top">
 
@@ -545,7 +582,7 @@
       </div>
 
       <div class="filter-row reveal" role="group" aria-label="Filter projects by category">
-        <button class="filter-btn is-active" data-filter="all" type="button">All (9)</button>
+        <button class="filter-btn is-active" data-filter="all" type="button">All</button>
         <button class="filter-btn" data-filter="blue" type="button">Blue Team / SIEM</button>
         <button class="filter-btn" data-filter="offense" type="button">Offense / Red Team</button>
         <button class="filter-btn" data-filter="web" type="button">Web &amp; Crypto</button>
